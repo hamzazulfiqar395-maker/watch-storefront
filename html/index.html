@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sveston Watches - Premium Watch Collection</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar bg-dark text-white text-center py-2">
+        <p class="mb-0 font-small">
+            <i class="fas fa-truck"></i> Free Shipping on Orders Over 5000 PKR | 
+            <i class="fas fa-phone"></i> Call Us: +92-XXX-XXXXXXX
+        </p>
+    </div>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-xl navbar-light bg-white sticky-top shadow-sm" id="navbar">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold" href="#home">
+                <span class="brand-logo">
+                    <i class="fas fa-watch"></i> SVESTON
+                </span>
+            </a>
+            
+            <!-- Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#hero" id="homeLink">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?category=Men#products">Men Watches</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?category=Women#products">Women Watches</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html?category=Smart#products">Smart Watches</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products" id="allProductsLink">All Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.html">Admin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Search & Cart Icons -->
+                <div class="nav-icons d-flex gap-3 align-items-center">
+                    <button class="btn-icon" data-bs-toggle="modal" data-bs-target="#searchModal" title="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="btn-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" title="Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge bg-danger position-absolute top-0 start-100 translate-middle" id="cartCount">0</span>
+                    </button>
+                    <div class="nav-user">
+                        <button class="btn-icon" id="userMenuBtn" title="User Account">
+                            <i class="fas fa-user-circle"></i>
+                        </button>
+                        <!-- User Dropdown Menu -->
+                        <div class="dropdown-menu user-dropdown" id="userDropdown">
+                            <div id="loggedOutMenu">
+                                <a href="login.html" class="dropdown-item">
+                                    <i class="fas fa-sign-in-alt"></i> Login / Sign Up
+                                </a>
+                            </div>
+                            <div id="loggedInMenu" style="display: none;">
+                                <div class="dropdown-header">
+                                    <strong id="userName"></strong>
+                                    <br>
+                                    <small id="userEmail" class="text-muted"></small>
+                                </div>
+                                <hr class="my-2">
+                                <a href="profile.html" class="dropdown-item">
+                                    <i class="fas fa-user"></i> My Profile
+                                </a>
+                                <a href="wishlist.html" class="dropdown-item">
+                                    <i class="fas fa-heart"></i> My Wishlist
+                                </a>
+                                <a href="orders.html" class="dropdown-item">
+                                    <i class="fas fa-box"></i> My Orders
+                                </a>
+                                <a href="admin.html" class="dropdown-item" id="adminPanelLink" style="display: none;">
+                                    <i class="fas fa-user-shield"></i> Admin Panel
+                                </a>
+                                <a href="profile.html" class="dropdown-item">
+                                    <i class="fas fa-cog"></i> Settings
+                                </a>
+                                <hr class="my-2">
+                                <a href="#" class="dropdown-item text-danger" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Search Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search by product name...">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Shopping Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems">
+                <p class="text-center text-muted">Your cart is empty</p>
+            </div>
+            <div class="mt-3 border-top pt-3">
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total:</strong>
+                    <strong id="cartTotal">Rs. 0</strong>
+                </div>
+                <button class="btn btn-warning w-100 mb-2" data-bs-toggle="modal" data-bs-target="#checkoutModal">Proceed to Checkout</button>
+                <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="offcanvas">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-content">
+                    <h1 class="hero-title">Elegance in Every Tick</h1>
+                    <p class="hero-subtitle">Discover our premium collection of luxury watches</p>
+                    <a href="#products" class="btn btn-warning btn-lg">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1 class="hero-title">Timeless Craftsmanship</h1>
+                    <p class="hero-subtitle">Precision engineering meets elegant design</p>
+                    <a href="#products" class="btn btn-warning btn-lg">Explore Collection <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-content">
+                    <h1 class="hero-title">Smart Technology</h1>
+                    <p class="hero-subtitle">Stay connected with our smartwatch range</p>
+                    <a href="#products" class="btn btn-warning btn-lg">View Smart Watches <i class="fas fa-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-indicators">
+            <button class="indicator active" data-slide="0"></button>
+            <button class="indicator" data-slide="1"></button>
+            <button class="indicator" data-slide="2"></button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Feature 1: Free Shipping -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h5 class="mt-3 mb-2">Free Shipping</h5>
+                        <p class="text-muted small">Free shipping on orders over 5000 PKR</p>
+                    </div>
+                </div>
+                
+                <!-- Feature 2: Warranty -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="mt-3 mb-2">2 Years Warranty</h5>
+                        <p class="text-muted small">Complete coverage and support</p>
+                    </div>
+                </div>
+                
+                <!-- Feature 3: COD -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h5 class="mt-3 mb-2">Cash on Delivery</h5>
+                        <p class="text-muted small">Pay when your order arrives</p>
+                    </div>
+                </div>
+                
+                <!-- Feature 4: Secure Payment -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h5 class="mt-3 mb-2">Secure Payment</h5>
+                        <p class="text-muted small">100% secure transactions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section py-5">
+        <div class="container">
+            <!-- Section Title -->
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Collection</h2>
+                <p class="text-muted">Explore our curated selection of premium watches</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Filter by Category</label>
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Men">Men Watches</option>
+                        <option value="Women">Women Watches</option>
+                        <option value="Smart">Smart Watches</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Sort by Price</label>
+                    <select class="form-select" id="priceFilter">
+                        <option value="">Default</option>
+                        <option value="low-high">Low to High</option>
+                        <option value="high-low">High to Low</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">&nbsp;</label>
+                    <button class="btn btn-outline-secondary w-100" id="resetBtn">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row g-4" id="productsContainer">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+
+            <!-- No Products Message -->
+            <div class="text-center" id="noProducts" style="display: none;">
+                <p class="text-muted fs-5">No products found</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h3 class="mb-2">Subscribe to Our Newsletter</h3>
+                    <p class="text-light">Get exclusive offers, new arrivals, and special promotions delivered to your inbox.</p>
+                </div>
+                <div class="col-lg-6">
+                    <form class="d-flex gap-2" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            placeholder="Enter your email"
+                            id="newsletterEmail"
+                            required
+                        >
+                        <button type="submit" class="btn btn-warning px-4">Subscribe</button>
+                    </form>
+                    <small class="text-light mt-2 d-block">We respect your privacy. Unsubscribe at any time.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h2 class="mb-4">Get in Touch</h2>
+                    <form>
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="contactName" placeholder="Your name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Your email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label">Message</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" placeholder="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning btn-lg">Send Message</button>
+                    </form>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Contact Information</h2>
+                    <div class="mb-4">
+                        <h5 class="mb-2"><i class="fas fa-map-marker-alt me-2 text-warning"></i>Address</h5>
+                        <p>Lahore, Pakistan</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="mb-2"><i class="fas fa-phone me-2 text-warning"></i>Phone</h5>
+                        <p>+92-XXX-XXXXXXX</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="mb-2"><i class="fas fa-envelope me-2 text-warning"></i>Email</h5>
+                        <p>info@sveston.pk</p>
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="mb-2"><i class="fas fa-clock me-2 text-warning"></i>Business Hours</h5>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-black text-white py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <!-- About Brand -->
+                <div class="col-md-3">
+                    <h5 class="mb-3">About SVESTON</h5>
+                    <p class="text-light small">We craft premium watches that combine elegance, precision, and durability. Each timepiece is a testament to our commitment to excellence.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="text-warning me-3"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-warning me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-warning me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-warning"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="col-md-3">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#products" class="text-light text-decoration-none">Shop</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Support -->
+                <div class="col-md-3">
+                    <h5 class="mb-3">Customer Support</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Shipping Info</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Returns</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="col-md-3">
+                    <h5 class="mb-3">Contact Info</h5>
+                    <p class="text-light small mb-2">
+                        <i class="fas fa-map-marker-alt me-2"></i>Lahore, Pakistan
+                    </p>
+                    <p class="text-light small mb-2">
+                        <i class="fas fa-phone me-2"></i>+92-XXX-XXXXXXX
+                    </p>
+                    <p class="text-light small">
+                        <i class="fas fa-envelope me-2"></i>info@sveston.pk
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <hr class="bg-warning">
+            
+            <!-- Copyright -->
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2024 SVESTON Watches. All rights reserved. | <a href="#" class="text-warning text-decoration-none">Privacy Policy</a> | <a href="#" class="text-warning text-decoration-none">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Checkout - Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkoutForm">
+                        <!-- Personal Information -->
+                        <h6 class="mb-3 fw-bold">Personal Information</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="fullName" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cnic" class="form-label">CNIC / ID Number</label>
+                                <input type="text" class="form-control" id="cnic" placeholder="Enter your CNIC">
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <h6 class="mb-3 fw-bold mt-4">Shipping Address</h6>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Street Address *</label>
+                            <input type="text" class="form-control" id="address" placeholder="Enter your street address" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="city" class="form-label">City *</label>
+                                <input type="text" class="form-control" id="city" placeholder="Enter your city" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="postalCode" class="form-label">Postal Code *</label>
+                                <input type="text" class="form-control" id="postalCode" placeholder="Enter postal code" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Country *</label>
+                            <select class="form-select" id="country" required>
+                                <option value="">Select Country</option>
+                                <option value="Pakistan">Pakistan</option>
+                                <option value="USA">USA</option>
+                                <option value="UK">UK</option>
+                                <option value="UAE">UAE</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Shipping Method -->
+                        <h6 class="mb-3 fw-bold mt-4">Shipping Method</h6>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="shipping" id="cod" value="cod" checked>
+                                <label class="form-check-label" for="cod">
+                                    <strong>Cash on Delivery (COD)</strong> - Pay when order arrives
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="shipping" id="advance" value="advance">
+                                <label class="form-check-label" for="advance">
+                                    <strong>Pay in Advance</strong> - Bank transfer or online payment
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <h6 class="mb-3 fw-bold mt-4">Payment Method</h6>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="jazz" value="jazzcash" checked>
+                                <label class="form-check-label" for="jazz">
+                                    JazzCash
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="easypaisa" value="easypaisa">
+                                <label class="form-check-label" for="easypaisa">
+                                    Easypaisa
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="payment" id="bank" value="bank">
+                                <label class="form-check-label" for="bank">
+                                    Bank Transfer
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Order Notes -->
+                        <h6 class="mb-3 fw-bold mt-4">Special Instructions</h6>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Additional Notes (Optional)</label>
+                            <textarea class="form-control" id="notes" rows="3" placeholder="Any special delivery instructions..."></textarea>
+                        </div>
+
+                        <!-- Terms & Conditions -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the Terms & Conditions and Privacy Policy
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="alert alert-light border mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span id="checkoutSubtotal">Rs. 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping:</span>
+                                <span>Free (Orders > Rs. 5000)</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total:</span>
+                                <span id="checkoutTotal">Rs. 0</span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="submit" form="checkoutForm" class="btn btn-warning btn-lg" onclick="completeCheckout()">
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quick View</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="modalProductImage" src="" alt="Product" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-6">
+                            <h4 id="modalProductName"></h4>
+                            <p class="text-muted" id="modalProductCategory"></p>
+                            <div class="mb-3" id="modalProductRating"></div>
+                            <div class="mb-3">
+                                <span class="h5 text-warning me-2" id="modalProductPrice"></span>
+                                <span class="text-decoration-line-through text-muted" id="modalProductOldPrice"></span>
+                            </div>
+                            <p id="modalProductDescription" class="text-muted"></p>
+                            <div class="mb-3">
+                                <label class="form-label">Quantity:</label>
+                                <input type="number" class="form-control" id="modalProductQuantity" value="1" min="1" style="width: 100px;">
+                            </div>
+                            <button class="btn btn-primary w-100" id="modalAddToCartBtn">
+                                <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Products Data -->
+    <script src="../js/product-data.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
+
